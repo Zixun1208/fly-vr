@@ -4,59 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flies Foraging in VR</title>
-<meta name="description" content="Head-fixed fruit flies walking on a tracked ball through a closed-loop virtual corridor, with optogenetic sugar reward in virtual patches.">
+<meta name="description" content="Head-fixed fruit flies walking on a tracked ball through closed-loop virtual arenas and corridors, with optogenetic sugar reward in virtual patches.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Flies Foraging in VR">
-<meta property="og:description" content="A fruit fly on a floating ball steers through a virtual corridor and is rewarded in virtual patches.">
-<meta property="og:image" content="media/hero.jpg">
+<meta property="og:description" content="A fruit fly on a floating ball forages in a virtual arena and is rewarded in virtual patches.">
+<meta property="og:image" content="media/arena-t29.jpg">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
   <section class="hero wrap" aria-labelledby="h1">
     <p class="eyebrow"><a href="../">&larr; home</a></p>
     <h1 id="h1">Fruit flies foraging in virtual reality</h1>
-    <p class="lede">A fly walks on a floating ball. Every step moves it through a virtual corridor, and entering a reward patch turns on a red light that activates its sugar-sensing neurons.</p>
+    <p class="lede">A fly walks on a floating ball. Every step moves it through a virtual world, and entering a reward patch turns on a red light that activates its sugar-sensing neurons.</p>
 
     <figure class="hero-vid">
-      <video class="vid" data-loop autoplay muted loop playsinline preload="auto" poster="media/hero.jpg" width="1280" height="800"
-             aria-label="Three synchronised panels of one trial: the corridor the fly sees, its walking path, and the camera view of the fly on the ball.">
-        <source src="media/hero.mp4" type="video/mp4">
+      <video class="vid" data-loop autoplay muted loop playsinline preload="auto" poster="media/arena-t29.jpg" width="1280" height="800"
+             aria-label="A real fly foraging in an open virtual arena with four reward patches: its view, the ball camera, a top-down path, the reward left in each patch, and reward and speed traces.">
+        <source src="media/arena-t29.mp4" type="video/mp4">
       </video>
-      <figcaption>One training trial from a real fly, at real speed. <span class="tag real">real fly</span></figcaption>
+      <figcaption>Open arena with four reward patches. One 5-minute training trial, shown at 2&times; speed. Each patch's reward starts at 2.5&nbsp;V and fades to 0.1&nbsp;V over 50&nbsp;s of time spent in it. <span class="tag real">real fly</span></figcaption>
       <div class="panels" aria-hidden="true">
-        <div><b>Top: the fly's view</b>The corridor shown on the monitors around the fly.</div>
-        <div><b>Bottom left: path</b>Blue: walked so far. Yellow: while rewarded. Grey: the rest of the trial.</div>
-        <div><b>Bottom right: the ball</b>The tracking camera. The pattern on the ball gives its rotation.</div>
+        <div><b>Top: what the fly sees</b>The arena re-rendered from the logged position, next to the camera on the ball.</div>
+        <div><b>Bottom left: path</b>Top-down view of where the fly walked, with patches P0&ndash;P3.</div>
+        <div><b>Bottom right: reward</b>Reward left in each patch, the LED trace and walking speed.</div>
       </div>
     </figure>
   </section>
 
-  <section class="wrap" aria-labelledby="h-views">
-    <h2 id="h-views">Up close</h2>
+  <section class="wrap" aria-labelledby="h-cones">
+    <h2 id="h-cones">Catch the cones</h2>
+    <figure>
+      <video class="vid" data-loop autoplay muted loop playsinline preload="metadata" poster="media/arena-t28.jpg" width="1280" height="800"
+             aria-label="A real fly in the arena variant with cones: each patch holds cones that vanish when the fly walks into them, giving a short reward flash.">
+        <source src="media/arena-t28.mp4" type="video/mp4">
+      </video>
+      <figcaption>A variant of the arena task. Patches P1&ndash;P3 each hold four cones. Walking into one gives a 5&nbsp;s LED flash and the cone disappears, so each patch runs out. One 5-minute trial, shown at 2&times; speed. <span class="tag real">real fly</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-corridor">
+    <h2 id="h-corridor">The corridor</h2>
+    <p class="prose muted">A simpler version: two reward patches along a straight corridor, each marked by its own wall pattern.</p>
     <div class="grid2">
+      <figure class="wide">
+        <video class="vid" data-loop autoplay muted loop playsinline preload="metadata" poster="media/hero.jpg" width="1280" height="800"
+               aria-label="Three synchronised panels of one corridor trial: the corridor the fly sees, its walking path, and the camera view of the fly on the ball.">
+          <source src="media/hero.mp4" type="video/mp4">
+        </video>
+        <figcaption>One training trial at real speed. Path colours: blue, walked so far; yellow, while rewarded; grey, the rest of the trial. <span class="tag real">real fly</span></figcaption>
+      </figure>
       <figure>
         <video class="vid" data-loop autoplay muted loop playsinline preload="metadata" poster="media/ball.jpg" width="800" height="600"
                aria-label="Camera view of a tethered fly walking on a patterned ball.">
           <source src="media/ball.mp4" type="video/mp4">
         </video>
-        <figcaption><b>The treadmill.</b> The fly is glued to a pin and walks on an air-supported ball. FicTrac reads the ball's rotation from this camera. <span class="tag real">real fly</span></figcaption>
+        <figcaption><b>The treadmill.</b> The fly is glued to a pin and walks on an air-supported ball. FicTrac reads the ball's rotation from this camera.</figcaption>
       </figure>
       <figure>
         <video class="vid" data-loop autoplay muted loop playsinline preload="metadata" poster="media/corridor.jpg" width="1280" height="320"
                aria-label="The virtual corridor with walls of white dots, moving as the fly walks.">
           <source src="media/corridor.mp4" type="video/mp4">
         </video>
-        <figcaption><b>What the fly sees.</b> Walls with different patterns mark the two reward patches, so the fly can learn where reward is. <span class="tag real">real fly</span></figcaption>
-      </figure>
-      <figure class="wide">
-        <video class="vid" data-loop autoplay muted loop playsinline preload="metadata" poster="media/arena.jpg" width="1280" height="800"
-               aria-label="An open arena task with four reward patches: the scene, the reward trace and a top-down map.">
-          <source src="media/arena.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>Next: an open arena.</b> Four patches instead of a corridor. The walker in this clip is simulated; it enters patch 3 at about 19 s. <span class="tag sim">simulated walker</span></figcaption>
+        <figcaption><b>What the fly sees.</b> Different wall patterns mark the two reward patches, so the fly can learn where the reward is.</figcaption>
       </figure>
     </div>
   </section>
@@ -67,9 +79,8 @@
       <li><h3>Walk</h3><p>A tethered fly walks on a ball floating on air.</p></li>
       <li><h3>Track</h3><p>FicTrac turns the ball's rotation into the fly's position and heading.</p></li>
       <li><h3>Render</h3><p>Unity moves the virtual world in closed loop on the surrounding monitors.</p></li>
-      <li><h3>Reward</h3><p>In a patch, a 617&nbsp;nm LED activates Gr64f sugar neurons expressing Chrimson. The reward fades the longer the fly stays.</p></li>
+      <li><h3>Reward</h3><p>In a patch, a 617&nbsp;nm LED activates Gr64f sugar neurons expressing Chrimson. The reward fades the longer the fly stays, or flashes once per cone caught.</p></li>
     </ol>
-    <!-- TODO: point this at the public code repo, or delete the paragraph if the repo stays private. -->
     <p class="prose muted" style="margin-top:1.2rem">Rig, Unity scenes and analysis code: <a href="https://github.com/Zixun1208/VR-foraging-build">VR-foraging-build on GitHub</a>.</p>
   </section>
 </main>
